@@ -38,7 +38,7 @@ Le système utilise une structure flexible pour gérer différents profils :
 
 * RGPD : La méthode isRgpdCompliant() dans CandidatEntity implémente bien la règle métier des 2 ans sur le consentDate.
 
-### 4.A consolider :
+### 4. A consolider :
 
     Candidature : Dans ApplicationEntity, vous avez une liste recruitmentNotes annotée @OneToMany, mais le champ est défini comme une List. Assurez-vous que la cohérence avec le mappedBy = "application" dans ApplicationNoteEntity est bien gérée lors des persistances.
 
