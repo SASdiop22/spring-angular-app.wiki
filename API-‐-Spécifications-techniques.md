@@ -54,13 +54,12 @@ Le processus de publication est collaboratif entre le Demandeur et les RH.
         Conditions de passage : Changement automatique déclenché par la validation d'une embauche dans l'outil.
 
 ### 3. Gestion des Candidatures (ApplicationEntity)
-A. Dépôt et Conformité RGPD
+Dépôt et Conformité RGPD
 
     Validation : Un candidat ne peut postuler que si son consentement est valide (isRgpdCompliant()).
 
     Règle : Date du jour - consentDate < 2 ans.
-
-B. Workflow de Recrutement
+Workflow de Recrutement
 
 Le passage d'un statut à l'autre déclenche des obligations de saisie de données :
 
