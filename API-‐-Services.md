@@ -11,6 +11,8 @@ Le système orchestre les transitions d'état des candidatures et la traçabilit
 
     Gestion des Rejets : Le service automatise l'envoi d'emails de rejet et impose la saisie d'un motif, assurant la transparence envers le candidat (Spec 4.4).
 
+    Entretiens : La méthode scheduleInterview dans ApplicationServiceImpl centralise la logistique : elle assigne un interviewerId, une date et un lieu, tout en faisant basculer le statut en INTERVIEW_PENDING.
+
 
 
 * Logique Transactionnelle : Utilisation de @Transactional pour garantir l'atomicité des changements d'état complexes.
@@ -25,7 +27,7 @@ Ces services gèrent la transformation critique d'un candidat en employé lors d
 
     Mutation de Profil : Lors du passage au statut HIRED, le service réalise des opérations atomiques : clôture de l'offre (FILLED), archivage du profil candidat, et mise à jour du UserType vers EMPLOYE.
 
-    Lien Hiérarchique : UserServiceImpl (via assignReferent) et la logique de finalisation créent automatiquement la relation entre le recrue et le demandeur de poste original.
+    Lien Hiérarchique : La méthode finaliserEmbauche dans UserServiceImpl réalise l'ancrage hiérarchique final en liant le candidat recruté à son référent (le demandeur original)
 
     Sécurité des Accès : Mise à jour dynamique des rôles Spring Security (ROLE_EMPLOYE) pour ouvrir les droits internes au nouvel arrivant.
 
@@ -42,6 +44,8 @@ Cette partie gère l'amont du processus, de la définition du besoin à la réce
     Cycle de l'Offre : JobOfferServiceImpl implémente le flux de validation RH. Il utilise la méthode métier de l'entité validateAndPublish pour s'assurer que les données de salaire et de télétravail sont présentes (Spec 2.A).
 
     Extraction de Données : CvTextExtractorServiceImpl utilise Apache Tika pour transformer les documents (PDF/Docx) en texte brut, préparant ainsi le terrain pour le futur moteur de matching (Spec 3.A).
+
+    Moteur de recherche intelligent : Le service de recherche de JobOfferServiceImpl adapte dynamiquement les résultats : les profils privilégiés (RH/Admin) accèdent à tous les dossiers (DRAFT, PENDING), tandis que les candidats ne voient que les offres OPEN.
 
 
 
@@ -114,9 +118,3 @@ Cette interface assure le suivi des utilisateurs externes et la conformité lég
 * Couplage Identité : La méthode findByUsername assure le lien entre le compte de sécurité (UserEntity) et le profil métier (CandidatEntity).
 
 * Abstraction : Masquage de la complexité de l'archivage derrière une interface simple de gestion de profil.
-
-### 4. À consolider :
-
-    Onboarding : Il manque peut-être une interface dédiée (ex: RecruitmentService) pour orchestrer la fin de processus complexe (mutation du compte, création du lien référent) qui touche à la fois aux candidats et aux employés.
-
-    Documentation : L'ajout de JavaDoc sur ApplicationService (similaire à ce qui est fait sur CandidatService) aiderait à clarifier les règles de gestion liées aux changements de statuts.
