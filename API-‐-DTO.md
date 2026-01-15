@@ -10,6 +10,7 @@ Cette structure permet d'aplatir les relations complexes @OneToOne pour facilite
 
     Navigation par ID : Pour éviter les cycles de sérialisation JSON infinies, vous utilisez des IDs de référence (referentId, employeProfileId) plutôt que d'embarquer les objets complets.
 
+    Précision sur l'identité : Les DTO de profils (CandidatDTO, EmployeDTO) intègrent par délégation les champs d'identité (email, username) pour permettre un affichage complet du profil sans nécessiter de jointure manuelle par le client.
 
 
 * Aplatissement (Flattening) : Centralisation des données de l'identité (email, username) au sein des DTO de profils métiers pour limiter le nombre d'appels API.
@@ -24,7 +25,8 @@ Ces objets portent les données nécessaires au cycle de vie des annonces et des
 
     Suivi Chronologique : ApplicationDTO embarque une liste de ApplicationNoteDTO, permettant d'afficher l'historique complet d'un candidat dans une seule vue "Détail".
 
-    Commandes de changement d'état : ApplicationStatusUpdateDTO agit comme un objet de commande (Pattern Command), regroupant le nouveau statut et les données contextuelles obligatoires (motif de rejet ou date de RDV).
+    Commandes de changement d'état : ApplicationStatusUpdateDTO sert de commande simplifiée pour les transitions d'état (ex: Rejet avec motif), tandis que ApplicationDTO reste l'objet pivot contenant les informations logistiques de l'entretien (date, lieu).
+
 
 
 
@@ -40,6 +42,7 @@ Ce DTO est dédié à la transparence du suivi entre les collaborateurs RH et le
 
     Contextualisation : Le champ stepName permet de catégoriser la note (ex: "Entretien Technique"), facilitant le filtrage dans l'interface de suivi.
 
+    Précision sur la liaison :Le ApplicationNoteDTO inclut un applicationId optionnel, facilitant le mapping inverse lors de la création d'une note via une API REST.
 
 
 * Légèreté : Structure minimaliste visant uniquement l'affichage chronologique (createdAt) et le contenu textuel.
