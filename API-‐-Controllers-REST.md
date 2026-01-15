@@ -1,5 +1,13 @@
 Controllers REST. Ils constituent la porte d'entrée de votre API et gèrent la sécurité applicative via Spring Security (annotations @PreAuthorize).
 
+| Action | Rôle autorisé | Cas de test d'échec (403) |
+| :--- | :--- | :--- |
+| **Voir liste technique** `/api/users` | Admin | Tentative par un RH |
+| **Voir personnel RH** `/api/employes/rh` | Admin | Tentative par un RH |
+| **Voir demandeurs de poste** | RH / Admin | Tentative par un employé simple |
+| **Voir profil d'un autre candidat** | RH / Admin / Propriétaire | Sophie tente de voir Jean |
+| **Liste globale des candidats** | RH / Admin | Tentative par un candidat |
+
 ### 1. Gestion des Candidatures (ApplicationController)
 
 Ce contrôleur centralise le cycle de vie d'une postulation, de sa création à sa conclusion :
