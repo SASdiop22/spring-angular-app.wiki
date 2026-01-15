@@ -1,12 +1,17 @@
 Controllers REST. Ils constituent la porte d'entrée de votre API et gèrent la sécurité applicative via Spring Security (annotations @PreAuthorize).
 
-| Action | Rôle autorisé | Cas de test d'échec (403) |
-| :--- | :--- | :--- |
-| **Voir liste technique** `/api/users` | Admin | Tentative par un RH |
-| **Voir personnel RH** `/api/employes/rh` | Admin | Tentative par un RH |
-| **Voir demandeurs de poste** | RH / Admin | Tentative par un employé simple |
-| **Voir profil d'un autre candidat** | RH / Admin / Propriétaire | Sophie tente de voir Jean |
-| **Liste globale des candidats** | RH / Admin | Tentative par un candidat |
+| Action | Rôle(s) autorisé(s) | Point d'entrée (URL) | Condition de sécurité spécifique |
+| :--- | :--- | :--- | :--- |
+| **Enrichir & Publier** | RH / Admin | `PATCH /api/joboffers/{id}/publish` | `@securityService.hasPrivilegedRole()` |
+| **Planifier entretien** | RH / Admin | `POST /api/applications/{id}/schedule-interview` | `hasAnyAuthority('ROLE_RH', 'ROLE_ADMIN')` |
+| **Voir ses candidatures** | Candidat / Admin | `GET /api/applications/candidate/{candidateId}` | `@securityService.isApplicationOwner(#candidateId)` |
+| **Ajouter une note** | RH / Admin / Demandeur | `POST /api/applications/{id}/notes` | `@securityService.isJobOfferOwnerFromApplication` |
+| **Promouvoir un RH** | Admin uniquement | `PATCH /api/employes/{id}/rh-privilege` | `hasRole('ROLE_ADMIN')` |
+| **Droit à l'oubli** | Candidat / Admin | `DELETE /api/candidates/{id}` | `isOwner(#id)` ou `hasRole('ADMIN')` |
+| **Clôturer une offre** | RH / Admin | `PATCH /api/joboffers/{id}/close` | `@securityService.hasPrivilegedRole()` |
+| **Assigner un référent** | RH / Admin | `PATCH /api/users/{candidatId}/assign-referent/{id}` | `@securityService.hasPrivilegedRole()` |
+| **Renouveler RGPD** | Candidat uniquement | `PATCH /api/candidates/{id}/renew-consent` | `hasRole('CANDIDAT')` et `isOwner(#id)` |
+| **Voir tous les users** | Admin uniquement | `GET /api/users` | `hasAuthority('ROLE_ADMIN')` |
 
 ### 1. Gestion des Candidatures (ApplicationController)
 
@@ -17,6 +22,10 @@ Ce contrôleur centralise le cycle de vie d'une postulation, de sa création à 
     Suivi du Candidat : Permet aux candidats de consulter l'historique de leurs propres démarches via une sécurisation par ID.
 
     Workflow Recruteur : Un endpoint de type PATCH (/{id}/status) permet aux RH de faire progresser la candidature dans l'entonnoir de recrutement (tests, entretiens, embauche).
+
+
+    Interviews : Gestion de la logistique d'entretien : Un endpoint dédié /schedule-interview permet de fixer une date, un lieu et un examinateur, automatisant le passage au statut INTERVIEW_PENDING.
+
 
 
 
@@ -73,15 +82,4 @@ C'est le journal de bord confidentiel du recrutement :
 * Audit Automatique : L'auteur de la note n'est pas passé en paramètre dans le JSON, mais récupéré directement depuis le SecurityContextHolder pour garantir l'intégrité de la traçabilité.
 
 * Sécurité Spécifique : Utilisation d'une méthode de sécurité personnalisée @securityService.isJobOfferOwnerFromApplication qui vérifie si l'utilisateur connecté est bien le "demandeur" à l'origine de l'offre liée à cette candidature.
-
-### 5. A consolider
-
-    Centralisation de la Logique de Mapping : Plusieurs contrôleurs (comme UserController ou EmployeController) contiennent des méthodes privées convertToDTO.
-
-    Validation des Entrées (@Valid) : La validation est présente sur certaines routes mais absente ou incomplète sur d'autres.
-
-    Utilisation des URI et Verbes REST : Certaines méthodes utilisent des @RequestParam pour des données qui devraient être dans le corps de la requête ou dans l'URL.
-
-    Sécurité : Certaines méthodes de sécurité sont complexes (ex: @PreAuthorize avec de multiples conditions).
-
 
