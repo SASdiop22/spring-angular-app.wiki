@@ -45,6 +45,4 @@ Ces interfaces assurent le respect des règles métiers critiques (RGPD) et la s
 
 ### 4. À consolider :
 
-    Cohérence des Types : Dans l'ApplicationRepository, certaines signatures utilisent UserEntity là où CandidatEntity (via son ID partagé) serait plus précis métierement.
-
-    Nettoyage RGPD : La méthode findByConsentDateBefore dans CandidatRepository est prête, mais elle devra être couplée à un service de "Batch" ou un @Scheduled pour automatiser l'archivage ou la suppression.
+    Archivage vs Suppression : > Ajoutez : "Il reste à implémenter la logique de service qui utilisera findByConsentDateBefore pour archiver ou anonymiser automatiquement les comptes (isActive = false dans UserEntity) afin de finaliser la boucle RGPD.
