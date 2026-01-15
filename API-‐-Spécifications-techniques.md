@@ -69,8 +69,23 @@ Le passage d'un statut à l'autre déclenche des obligations de saisie de donné
 
     Notes Internes : Le Demandeur et les RH utilisent les ApplicationNoteEntity pour échanger des feedbacks confidentiels.
 
-C. Gestion des Rejets
+Gestion des Rejets
 
     Statut REJETÉE : Obligation de saisir un commentaire de justification.
 
     Feedback : Le commentaire est automatiquement transmis au candidat par e-mail pour garantir un retour constructif.
+
+### 4. Finalisation et Onboarding
+
+C'est l'étape la plus critique du système, impliquant une mutation atomique des données.
+Processus d'Embauche (HIRED)
+
+Dès qu'une candidature est marquée comme EMBAUCHE, le système exécute les actions suivantes :
+
+    Mutation de l'Utilisateur : Le UserType passe de CANDIDAT à EMPLOYE. Les droits Spring Security sont mis à jour (ROLE_EMPLOYE).
+
+    Gestion des Profils : Le CandidatEntity est archivé. Un nouveau EmployeEntity est créé et lié au UserEntity existant via @MapsId.
+
+    Lien Hiérarchique : L'ID du Demandeur est injecté dans le champ referent_employe_id du nouvel employé.
+
+    Clôture : L'offre d'emploi passe automatiquement en statut FILLED.
