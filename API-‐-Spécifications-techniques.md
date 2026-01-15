@@ -70,7 +70,9 @@ Dès qu'une candidature est marquée comme EMBAUCHE, le système exécute les ac
 
 
 ***
-### Prompt pour donner le contexte des specifications fonctionnelles à un outils d'IA
+
+
+### _Prompt Contexte Specifications Fonctionnelle_
 
 
 ```txt
