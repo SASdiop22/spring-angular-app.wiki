@@ -7,7 +7,7 @@ Le système utilise une structure flexible pour gérer différents profils :
 
     Profils spécialisés : Un UserEntity peut être lié via une relation @OneToOne avec @MapsId soit à un EmployeEntity, soit à un CandidatEntity.
 
-    Parrainage : Il existe une relation récursive (referent_employe_id) permettant à un employé de parrainer ou d'encadrer une recrue.
+    Organigramme : Le système gère deux types de relations : une hiérarchie managériale directe au sein de EmployeEntity (subordonnés/référent) et un lien de parrainage dans UserEntity pour tracer l'employé ayant recruté l'utilisateur.
 
 * Composition : UserEntity centrale liée par @OneToOne avec @MapsId à EmployeEntity et CandidatEntity. Approche séparation des données techniques (auth) et des données métiers.
 
@@ -18,6 +18,8 @@ Le système utilise une structure flexible pour gérer différents profils :
     Cycle de vie : Géré par JobStatusEnum (DRAFT, PENDING, OPEN, etc.).
 
     Origine : Une offre est créée par un EmployeEntity (le "creator" ou demandeur).
+
+    Les offres et les candidats partagent un système de tags de compétences (skillsRequired et skills) permettant des calculs de scoring ultérieurs.
 
     Enrichissement : Le passage du statut DRAFT à OPEN permet aux RH d'ajouter des informations comme la fourchette de salaire (salaryRange) et le télétravail (remoteDays).
 
@@ -38,9 +40,3 @@ Le système utilise une structure flexible pour gérer différents profils :
 * Lien Hiérarchique : La relation entre UserEntity et son référent est déjà présente via referent_employe_id et la méthode setReferentEmploye.
 
 * RGPD : La méthode isRgpdCompliant() dans CandidatEntity implémente bien la règle métier des 2 ans sur le consentDate.
-
-### 4. A consolider :
-
-    Candidature : Dans ApplicationEntity, il-a une liste recruitmentNotes annotée @OneToMany, mais le champ est défini comme une List. Il faudra s'assurer que la cohérence avec le mappedBy = "application" dans ApplicationNoteEntity est bien gérée lors des persistances.
-
-    Synchronisation : Lors du passage de HIRED, il faudra veiller à ce que la logique de service crée bien l'instance EmployeEntity pour le nouveau recruté tout en archivant le CandidatEntity.
