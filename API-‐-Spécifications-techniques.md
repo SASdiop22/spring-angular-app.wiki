@@ -19,7 +19,7 @@ Rôles Spécifiques
 
     Le Référent : Lors d'une embauche, le Demandeur devient automatiquement le référent hiérarchique du nouveau collaborateur (referent_employe_id).
 
-2. Cycle de Vie d'une Offre d'Emploi (JobOfferEntity)
+### 2. Cycle de Vie d'une Offre d'Emploi (JobOfferEntity)
 
 Le processus de publication est collaboratif entre le Demandeur et les RH.
 
@@ -52,3 +52,26 @@ Le processus de publication est collaboratif entre le Demandeur et les RH.
         Description : Le processus de recrutement est terminé avec succès.
         Acteur Clé : Système.
         Conditions de passage : Changement automatique déclenché par la validation d'une embauche dans l'outil.
+
+### 3. Gestion des Candidatures (ApplicationEntity)
+A. Dépôt et Conformité RGPD
+
+    Validation : Un candidat ne peut postuler que si son consentement est valide (isRgpdCompliant()).
+
+    Règle : Date du jour - consentDate < 2 ans.
+
+B. Workflow de Recrutement
+
+Le passage d'un statut à l'autre déclenche des obligations de saisie de données :
+
+    Phase d'Évaluation : Les statuts ATTENTE_ENTRETIEN et ATTENTE_TEST_TECHNIQUE exigent la saisie d'un LocalDateTime et d'un lieu/lien de réunion.
+
+    Notification : Un e-mail automatique est envoyé au candidat dès la validation de ces statuts.
+
+    Notes Internes : Le Demandeur et les RH utilisent les ApplicationNoteEntity pour échanger des feedbacks confidentiels.
+
+C. Gestion des Rejets
+
+    Statut REJETÉE : Obligation de saisir un commentaire de justification.
+
+    Feedback : Le commentaire est automatiquement transmis au candidat par e-mail pour garantir un retour constructif.
