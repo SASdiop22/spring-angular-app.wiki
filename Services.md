@@ -1,3 +1,5 @@
+##IMPLEMENTATIONS
+
 ### 1. Gestion du Workflow de Recrutement (ApplicationServiceImpl & NoteService)
 
 Le système orchestre les transitions d'état des candidatures et la traçabilité des échanges :
@@ -62,3 +64,57 @@ Une couche de sécurité granulaire pour protéger les ressources :
     Gestion des Exceptions : Plusieurs services lancent des RuntimeException génériques. Il serait préférable de créer des exceptions personnalisées (ex: IllegalStatusTransitionException) pour un meilleur traitement par un GlobalExceptionHandler.
 
     Synchronisation Onboarding : La logique de création de l'entité EmployeEntity lors de l'embauche (HIRED) semble répartie entre le service de candidature et d'utilisateur. Une centralisation dans un OnboardingService pourrait simplifier la maintenance.
+
+
+***
+## INTERFACES
+
+### 1. Gestion des Candidatures (ApplicationService)
+
+Cette interface définit les interactions critiques entre les candidats et les offres d'emploi :
+
+    Action de Postuler : La méthode apply centralise le dépôt de dossier, incluant la gestion documentaire (CV, lettre de motivation).
+
+    Pilotage du Statut : La méthode updateStatus est le pivot du workflow de recrutement (Spec 4.1), permettant de faire transiter un dossier de RECEIVED jusqu'à HIRED.
+
+    Accès Sécurisé : Les méthodes de recherche (findAll, findByCandidateId) permettent de dissocier les vues administratives (RH) des tableaux de bord personnels (Candidats).
+
+    Récapitulatif technique
+* Contrats de Données : Utilisation systématique de DTO (ApplicationDTO, ApplicationStatusUpdateDTO) pour l'échange d'informations avec la couche Web.
+* Identification Métier : Passage d'IDs longs (Long jobOfferId, Long candidateId) pour garantir la traçabilité des relations entre entités.
+
+### 2. Gestion des Offres et Publication (JobOfferService)
+
+Cette interface encadre le cycle de vie des besoins en recrutement, de la création à la clôture :
+
+    Processus d'Enrichissement : La méthode enrichAndPublish (Spec 2.A) est cruciale : elle permet aux RH de transformer un brouillon technique en offre publique en y injectant les données de salaire et de télétravail.
+
+    Visibilité Publique : findAllOpen assure que seuls les postes actifs sont exposés aux visiteurs.
+
+    Maintenance : Les méthodes de CRUD standard (create, update, delete) sont complétées par une recherche par mot-clé pour le back-office.
+
+
+
+* Workflow RH : Typage strict via JobStatusEnum pour les mises à jour de statut globales.
+
+* Séparation des Rôles : Distinction entre la création (Demandeur) et l'enrichissement/publication (RH) via des méthodes dédiées.
+
+### 3. Gestion du Profil Candidat et RGPD (CandidatService)
+
+Cette interface assure le suivi des utilisateurs externes et la conformité légale :
+
+    Maintenance RGPD : La méthode renewConsent implémente directement la spécification 3.A, permettant de réinitialiser la période de validité de 2 ans.
+
+    Cycle de Vie Utilisateur : Gestion complète du profil, de la mise à jour des coordonnées à la suppression (deleteCandidat) qui doit entraîner le nettoyage des données liées.
+
+
+
+* Couplage Identité : La méthode findByUsername assure le lien entre le compte de sécurité (UserEntity) et le profil métier (CandidatEntity).
+
+* Abstraction : Masquage de la complexité de l'archivage derrière une interface simple de gestion de profil.
+
+### 4. À consolider :
+
+    Onboarding : Il manque peut-être une interface dédiée (ex: RecruitmentService) pour orchestrer la fin de processus complexe (mutation du compte, création du lien référent) qui touche à la fois aux candidats et aux employés.
+
+    Documentation : L'ajout de JavaDoc sur ApplicationService (similaire à ce qui est fait sur CandidatService) aiderait à clarifier les règles de gestion liées aux changements de statuts.
