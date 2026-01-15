@@ -8,7 +8,8 @@ Justifiez brièvement vos outils :
 
     Génération des tables : Utilisation du mode update ou create de Hibernate pour synchroniser le code et la base.
 
-``mermaid 
+```mermaid
+
 erDiagram
     %% --- Noyau Utilisateurs ---
     USER {
@@ -83,4 +84,6 @@ erDiagram
     }
 
     APPLICATION ||--o{ APPLICATION_NOTE : "contient"
-    USER ||--o{ APPLICATION_NOTE : "rédigée par (auteur)"``
+    USER ||--o{ APPLICATION_NOTE : "rédigée par (auteur)"
+
+````
