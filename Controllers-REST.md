@@ -65,3 +65,15 @@ C'est le journal de bord confidentiel du recrutement :
 * Audit Automatique : L'auteur de la note n'est pas passé en paramètre dans le JSON, mais récupéré directement depuis le SecurityContextHolder pour garantir l'intégrité de la traçabilité.
 
 * Sécurité Spécifique : Utilisation d'une méthode de sécurité personnalisée @securityService.isJobOfferOwnerFromApplication qui vérifie si l'utilisateur connecté est bien le "demandeur" à l'origine de l'offre liée à cette candidature.
+
+### 5. A consolider
+
+    Centralisation de la Logique de Mapping : Plusieurs contrôleurs (comme UserController ou EmployeController) contiennent des méthodes privées convertToDTO.
+
+    Validation des Entrées (@Valid) : La validation est présente sur certaines routes mais absente ou incomplète sur d'autres.
+
+    Utilisation des URI et Verbes REST : Certaines méthodes utilisent des @RequestParam pour des données qui devraient être dans le corps de la requête ou dans l'URL.
+
+    Sécurité : Certaines méthodes de sécurité sont complexes (ex: @PreAuthorize avec de multiples conditions).
+
+
