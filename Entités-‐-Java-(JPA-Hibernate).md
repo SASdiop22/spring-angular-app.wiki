@@ -1,4 +1,3 @@
-Interfaces Spring Data JPA. Elles exploitent efficacement les conventions de nommage de Spring pour implémenter les règles métiers définies dans vos spécifications.
 
 ### 1. Architecture des Utilisateurs (UserEntity)
 
