@@ -16,33 +16,6 @@ L'application est une plateforme ATS (Applicant Tracking System) permettant de g
     Tests : Fichiers .http pour les tests d'intégration API.
 
 
-## 📖 Navigation Rapide
-
-### 1. Cycle de vie des Offres (Spec 2)
-
-Découvrez comment une offre passe du statut DRAFT (créée par un employé) à OPEN (publiée par les RH), jusqu'à sa clôture CLOSED ou FILLED.
-
-    🔗 [Consulter la documentation des Job Offers](https://www.google.com/search?q=./test_joboffer_controller.http)
-
-### 2. Candidatures & RGPD (Spec 3)
-
-Détails sur le processus de candidature, la gestion du consentement (valide 2 ans) et le droit à l'oubli.
-
-    🔗 [Consulter la gestion Candidats](https://www.google.com/search?q=./test_candidat_controller.http)
-
-### 3. Processus de Recrutement (Spec 4 & 5)
-
-Suivi du journal de recrutement (notes d'entretien), changement de statut des candidatures et automatisation de l'onboarding lors d'une embauche.
-
-    🔗 [Détails du Workflow de Recrutement](https://www.google.com/search?q=./test_scenario_3.http)
-
-### 4. Sécurité & Permissions
-
-Tableau croisé des droits d'accès par endpoint et par rôle.
-
-    🔗 [Matrice des droits (RBAC)](https://www.google.com/search?q=./SecurityConfig.java)
-
-
 ## 🧪 Guide des Tests
 
 Pour valider le fonctionnement du système, nous utilisons des scénarios de test complets :
