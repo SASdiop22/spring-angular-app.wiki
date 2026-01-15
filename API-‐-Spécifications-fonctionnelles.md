@@ -72,26 +72,26 @@ Dès qu'une candidature est marquée comme EMBAUCHE, le système exécute les ac
 
 ### 1. Spécifications non implémentées (Absentes)
 
-Le Matching automatique (Spec 3.A) :
-
-    La comparaison entre les skillsRequired de l'offre et les compétences du profil candidat n'est pas codée.
-
-    État actuel : Le code contient des commentaires "Version B" mais aucune logique de calcul de score.
 
 La Gestion de l'échec d'embauche (Spec 5.1) :
 
     Si un candidat refuse l'offre (TENTATIVE_RECRUTEMENT_ÉCHOUÉE), le système doit vérifier s'il reste des candidats PRÉSELECTIONNÉE ou rouvrir l'offre.
 
     État actuel : Cette logique conditionnelle manque dans le ApplicationServiceImpl.
-Création automatique du profil EmployeEntity (Spec 6) :
-
-    Lors du passage à HIRED, vous changez bien le UserType et le rôle, mais vous ne créez pas l'entrée correspondante dans la table EmployeEntity. Le nouvel employé aura un compte mais pas de "fiche employé" (poste, département interne, etc.).
 
 Le Tableau de bord visuel (Spec 4.3) :
 
     L'organisation "par onglets ou colonnes" est une spécification Front-End. Côté API, il manque un endpoint spécifique pour récupérer les candidatures groupées par statut (ex: GET /api/applications/kanban).
 
 ### 2. Spécifications partiellement implémentées
+
+Le Matching automatique (Spec 3.A) :
+
+    Le module d'IA est en cours d'intégration.
+
+Création automatique du profil EmployeEntity (Spec 6) :
+
+    Bug de sérialisation/déserialisation à la création de l'EmployeEntity. L'attribut ReferentId rencontre des problèmes de mapping. En revanche on retrouve ReferentId dans l'Employe nouvellement créé dans la base de données.
 
 Les Notifications E-mail (Spec 4.2, 4.4, 5.1) :
 
