@@ -7,7 +7,10 @@ Le système utilise une structure flexible pour gérer différents profils :
     Profils spécialisés : Un UserEntity peut être lié via une relation @OneToOne avec @MapsId soit à un EmployeEntity, soit à un CandidatEntity.
 
     Parrainage : Il existe une relation récursive (referent_employe_id) permettant à un employé de parrainer ou d'encadrer une recrue.
-#Composition plutôt qu'héritage direct : Vous avez utilisé une UserEntity centrale liée par @OneToOne avec @MapsId à EmployeEntity et CandidatEntity. C'est une excellente approche pour séparer les données techniques (auth) des données métiers.
+
+#Composition plutôt qu'héritage direct :# Vous avez utilisé une UserEntity centrale liée par @OneToOne avec @MapsId à EmployeEntity et CandidatEntity. Approche séparation des données techniques (auth) et des données métiers.
+
+# Gestion des Droits :# La classe UserEntity porte les méthodes de synchronisation (setupAsRhPrivilege, setupAsAdmin, etc.) qui gèrent à la fois le UserTypeEnum et la collection de UserRoleEntity.
 
 ### 2. Gestion des Offres (JobOfferEntity)
 
