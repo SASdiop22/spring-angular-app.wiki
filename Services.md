@@ -1,4 +1,4 @@
-##IMPLEMENTATIONS
+## IMPLEMENTATIONS
 
 ### 1. Gestion du Workflow de Recrutement (ApplicationServiceImpl & NoteService)
 
