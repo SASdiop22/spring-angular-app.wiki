@@ -40,6 +40,6 @@ Le système utilise une structure flexible pour gérer différents profils :
 
 ### 4. A consolider :
 
-    Candidature : Dans ApplicationEntity, vous avez une liste recruitmentNotes annotée @OneToMany, mais le champ est défini comme une List. Assurez-vous que la cohérence avec le mappedBy = "application" dans ApplicationNoteEntity est bien gérée lors des persistances.
+    Candidature : Dans ApplicationEntity, il-a une liste recruitmentNotes annotée @OneToMany, mais le champ est défini comme une List. Il faudra s'assurer que la cohérence avec le mappedBy = "application" dans ApplicationNoteEntity est bien gérée lors des persistances.
 
     Synchronisation : Lors du passage de HIRED, il faudra veiller à ce que la logique de service crée bien l'instance EmployeEntity pour le nouveau recruté tout en archivant le CandidatEntity.
