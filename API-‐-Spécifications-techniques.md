@@ -23,27 +23,32 @@ Rôles Spécifiques
 
 Le processus de publication est collaboratif entre le Demandeur et les RH.
 
-DRAFT (Brouillon)
-    Description : État initial de création de l'offre.
-    Acteur Clé: Demandeur.
-    Conditions de passage : Nécessite la saisie de l'intitulé du poste et des compétences requises.
 
-PENDING (En attente)
-    Description : Phase de révision administrative.
-    Acteur Clé : RH.
-    Conditions de passage : L'offre est officiellement soumise pour validation interne.
+    DRAFT (Brouillon)
+        Description : État initial de création de l'offre.
+        Acteur Clé: Demandeur.
+        Conditions de passage : Nécessite la saisie de l'intitulé du poste et des compétences requises.
 
-OPEN (Ouverte)
-    Description : L'offre est publiée officiellement et visible par les candidats.
-    Acteur Clé : RH.
-    Conditions de passage : Finalisation du dossier avec la saisie du salaire et des modalités de télétravail.
 
-CLOSED (Clôturée)
-    Description : L'offre est retirée du site de recrutement.
-    Acteur Clé : RH.
-    Conditions de passage : Action manuelle de clôture ou expiration de la date de validité.
+    PENDING (En attente)
+        Description : Phase de révision administrative.
+        Acteur Clé : RH.
+        Conditions de passage : L'offre est officiellement soumise pour validation interne.
 
-FILLED (Pourvue)
-    Description : Le processus de recrutement est terminé avec succès.
-    Acteur Clé : Système.
-    Conditions de passage : Changement automatique déclenché par la validation d'une embauche dans l'outil.
+
+    OPEN (Ouverte)
+        Description : L'offre est publiée officiellement et visible par les candidats.
+        Acteur Clé : RH.
+        Conditions de passage : Finalisation du dossier avec la saisie du salaire et des modalités de télétravail.
+
+
+    CLOSED (Clôturée)
+        Description : L'offre est retirée du site de recrutement.
+        Acteur Clé : RH.
+        Conditions de passage : Action manuelle de clôture ou expiration de la date de validité.
+
+
+    FILLED (Pourvue)
+        Description : Le processus de recrutement est terminé avec succès.
+        Acteur Clé : Système.
+        Conditions de passage : Changement automatique déclenché par la validation d'une embauche dans l'outil.
