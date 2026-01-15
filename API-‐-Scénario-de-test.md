@@ -8,11 +8,11 @@
 
     Logique de conformité : Ce test simule le cas de Jean, dont le consentement a expiré (plus de 2 ans). Tu valides :
 
-        L'échec de la candidature si non compliant.
+    * L'échec de la candidature si non compliant.
 
-        L'appel à l'endpoint /renew-consent.
+    * L'appel à l'endpoint /renew-consent.
 
-        Le succès de la candidature après renouvellement.
+    * Le succès de la candidature après renouvellement.
 
 ### 3. Workflow de Recrutement & Onboarding (Scénario 3)
 
@@ -38,8 +38,8 @@ C'est le scénario le plus complexe (le "Happy Path" complet) :
 
     Tests de robustesse : Tu tentes des actions interdites pour vérifier la solidité de tes @PreAuthorize :
 
-        Un employé qui tente de valider une candidature.
+    * Un employé qui tente de valider une candidature.
 
-        Un candidat qui tente de publier une offre.
+    * Un candidat qui tente de publier une offre.
 
-        Une RH qui tente d'accéder à la liste d'administration des utilisateurs (réservée à l'Admin).
+    * Une RH qui tente d'accéder à la liste d'administration des utilisateurs (réservée à l'Admin).
