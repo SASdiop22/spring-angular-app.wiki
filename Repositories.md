@@ -1,3 +1,5 @@
+Interfaces Spring Data JPA. Elles exploitent efficacement les conventions de nommage de Spring pour implémenter les règles métiers définies dans vos spécifications.
+
 ### 1. Gestion des Accès et Identités (UserRepository & UserRoleRepository)
 
 Le système s'appuie sur ces dépôts pour orchestrer la sécurité et les transitions de profil :
