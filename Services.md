@@ -1,4 +1,5 @@
 ## IMPLEMENTATIONS
+Classes de services. Elles constituent le cœur logique de votre application et orchestrent les interactions entre vos entités et vos repositories pour répondre aux spécifications métier.
 
 ### 1. Gestion du Workflow de Recrutement (ApplicationServiceImpl & NoteService)
 
@@ -68,6 +69,7 @@ Une couche de sécurité granulaire pour protéger les ressources :
 
 ***
 ## INTERFACES
+Interfaces de services. Elles définissent le contrat que vos implémentations doivent respecter et structurent les points d'entrée de votre logique métier en accord avec vos spécifications fonctionnelles.
 
 ### 1. Gestion des Candidatures (ApplicationService)
 
