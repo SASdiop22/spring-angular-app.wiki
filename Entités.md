@@ -1,4 +1,4 @@
-1. Architecture des Utilisateurs (UserEntity)
+### 1. Architecture des Utilisateurs (UserEntity)
 
 Le système utilise une structure flexible pour gérer différents profils :
 
@@ -8,7 +8,7 @@ Le système utilise une structure flexible pour gérer différents profils :
 
     Parrainage : Il existe une relation récursive (referent_employe_id) permettant à un employé de parrainer ou d'encadrer une recrue.
 
-2. Gestion des Offres (JobOfferEntity)
+### 2. Gestion des Offres (JobOfferEntity)
 
     Cycle de vie : Géré par JobStatusEnum (DRAFT, PENDING, OPEN, etc.).
 
@@ -16,7 +16,7 @@ Le système utilise une structure flexible pour gérer différents profils :
 
     Enrichissement : Le passage du statut DRAFT à OPEN permet aux RH d'ajouter des informations comme la fourchette de salaire (salaryRange) et le télétravail (remoteDays).
 
-3. Processus de Candidature (ApplicationEntity)
+### 3. Processus de Candidature (ApplicationEntity)
 
     Lien : Fait la jonction entre un CandidatEntity et une JobOfferEntity.
 
