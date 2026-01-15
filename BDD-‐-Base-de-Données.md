@@ -1,4 +1,4 @@
-Implémentation du schéma de données 
+### 1. Implémentation du schéma de données 
 | Composant | Technologie / Mode | Usage & Description |
 | :--- | :--- | :--- |
 | **SGBD** | H2 & PostgreSQL | **H2** pour la rapidité en développement et **PostgreSQL** pour la robustesse en production. |
