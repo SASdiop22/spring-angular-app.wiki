@@ -22,16 +22,28 @@ Rôles Spécifiques
 2. Cycle de Vie d'une Offre d'Emploi (JobOfferEntity)
 
 Le processus de publication est collaboratif entre le Demandeur et les RH.
-<html><body>
-<!--StartFragment--><html><head></head><body>
-Statut | Description | Acteur Clé | Conditions de passage
--- | -- | -- | --
-DRAFT | Brouillon initial. | Demandeur | Saisie de l'intitulé et des compétences.
-PENDING | En attente de validation. | RH | L'offre est soumise pour révision.
-OPEN | Publiée officiellement. | RH | Saisie du salaire et du télétravail.
-CLOSED | Retirée du site. | RH | Clôture manuelle ou fin de validité.
-FILLED | Poste pourvu. | Système | Déclenché par la validation d'une embauche.
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+DRAFT (Brouillon)
+    Description : État initial de création de l'offre.
+    Acteur Clé: Demandeur.
+    Conditions de passage : Nécessite la saisie de l'intitulé du poste et des compétences requises.
+
+PENDING (En attente)
+    Description : Phase de révision administrative.
+    Acteur Clé : RH.
+    Conditions de passage : L'offre est officiellement soumise pour validation interne.
+
+OPEN (Ouverte)
+    Description : L'offre est publiée officiellement et visible par les candidats.
+    Acteur Clé : RH.
+    Conditions de passage : Finalisation du dossier avec la saisie du salaire et des modalités de télétravail.
+
+CLOSED (Clôturée)
+    Description : L'offre est retirée du site de recrutement.
+    Acteur Clé : RH.
+    Conditions de passage : Action manuelle de clôture ou expiration de la date de validité.
+
+FILLED (Pourvue)
+    Description : Le processus de recrutement est terminé avec succès.
+    Acteur Clé : Système.
+    Conditions de passage : Changement automatique déclenché par la validation d'une embauche dans l'outil.
