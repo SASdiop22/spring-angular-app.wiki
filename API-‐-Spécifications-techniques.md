@@ -37,9 +37,8 @@ Dépôt et Conformité RGPD
     Validation : Un candidat ne peut postuler que si son consentement est valide (isRgpdCompliant()).
 
     Règle : Date du jour - consentDate < 2 ans.
-Workflow de Recrutement
 
-Le passage d'un statut à l'autre déclenche des obligations de saisie de données :
+Workflow de Recrutement
 
     Phase d'Évaluation : Les statuts ATTENTE_ENTRETIEN et ATTENTE_TEST_TECHNIQUE exigent la saisie d'un LocalDateTime et d'un lieu/lien de réunion.
 
