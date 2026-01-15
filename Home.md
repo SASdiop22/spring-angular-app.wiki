@@ -1,6 +1,6 @@
 
 
-## Overview des points clés :
+### Overview des points clés :
 
 La granularité des rôles : La distinction entre le type d'utilisateur (UserTypeEnum) et les privilèges spécifiques (rhPrivilege, adminPrivilege, demandeurDePoste).
 
