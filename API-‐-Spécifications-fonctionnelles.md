@@ -91,14 +91,20 @@ Le Tableau de bord visuel (Spec 4.3) :
 
     L'organisation "par onglets ou colonnes" est une spécification Front-End. Côté API, il manque un endpoint spécifique pour récupérer les candidatures groupées par statut (ex: GET /api/applications/kanban).
 
-2. Spécifications partiellement implémentées (À finaliser)
+### 2. Spécifications partiellement implémentées
+
 Les Notifications E-mail (Spec 4.2, 4.4, 5.1) :
-Problème : Pour l'instant, le code se contente de System.out.println("E-MAIL AUTO...").
-Reste à faire : Intégrer un vrai service de mail (JavaMailSender) pour envoyer les convocations, les motifs de rejet et les propositions d'embauche.
+
+    Problème : Pour l'instant, le code se contente de System.out.println("E-MAIL AUTO...").
+    Reste à faire : Intégrer un vrai service de mail (JavaMailSender) pour envoyer les convocations, les motifs de rejet et les propositions d'embauche.
+
 Planification et RDV (Spec 4.2) :
-Problème : Le système impose bien la saisie de la date/lieu dans le DTO, mais il n'y a aucune vérification de cohérence (ex: vérifier que la date du RDV n'est pas dans le passé).
+
+    Problème : Le système impose bien la saisie de la date/lieu dans le DTO, mais il n'y a aucune vérification de cohérence (ex: vérifier que la date du RDV n'est pas dans le passé).
+
 Système de permissions cumulées (Spec 7) :
-Bien que le UserRoleEntity existe, les tests montrent que l'attribution de rôles multiples (un Employé qui devient aussi RH) n'est pas encore gérée par une interface ou un service dédié.
+
+    Bien que le UserRoleEntity existe, les tests montrent que l'attribution de rôles multiples (un Employé qui devient aussi RH) n'est pas encore gérée par une interface ou un service dédié.
 
 
 
