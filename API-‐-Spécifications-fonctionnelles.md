@@ -69,7 +69,7 @@ Dès qu'une candidature est marquée comme EMBAUCHE, le système exécute les ac
 
     Clôture : L'offre d'emploi passe automatiquement en statut FILLED.
 
-## Etat de l'existant
+## ETAT DE L'EXISTANT
 
 ### 1. Spécifications non implémentées (Absentes)
 
