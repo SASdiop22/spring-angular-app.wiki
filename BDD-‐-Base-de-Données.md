@@ -1,9 +1,4 @@
 ### 1. Implémentation du schéma de données 
-| Composant | Technologie / Mode | Usage & Description |
-| :--- | :--- | :--- |
-| **SGBD** | H2 & PostgreSQL | **H2** pour la rapidité en développement et **PostgreSQL** pour la robustesse en production. |
-| **ORM** | JPA / Hibernate | Assure la transformation automatique des objets Java (Entities) en tables SQL. |
-| **Génération** | Mode `update` / `create` | Synchronisation automatique du schéma de la base de données selon l'état du code. |
 
 ```mermaid
 
@@ -84,3 +79,9 @@ erDiagram
     USER ||--o{ APPLICATION_NOTE : "rédigée par (auteur)"
 
 ````
+
+| Composant | Technologie / Mode | Usage & Description |
+| :--- | :--- | :--- |
+| **SGBD** | H2 & PostgreSQL | **H2** pour la rapidité en développement et **PostgreSQL** pour la robustesse en production. |
+| **ORM** | JPA / Hibernate | Assure la transformation automatique des objets Java (Entities) en tables SQL. |
+| **Génération** | Mode `update` / `create` | Synchronisation automatique du schéma de la base de données selon l'état du code. |
