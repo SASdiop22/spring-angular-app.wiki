@@ -1,9 +1,13 @@
 # 🚀 Bienvenue sur le Wiki du Projet Recruit-MIAGE
 
+
 Ce wiki centralise la documentation technique, fonctionnelle et les procédures de test de notre application de gestion de recrutement Spring Boot.
+
+
 ## 📌 Présentation du Projet
 
 L'application est une plateforme ATS (Applicant Tracking System) permettant de gérer le cycle de vie complet d'une offre d'emploi, de la création du besoin par un manager jusqu'à l'onboarding du candidat.
+
 
 ## 🛠 Architecture & Technologies
 
