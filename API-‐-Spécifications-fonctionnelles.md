@@ -1,3 +1,5 @@
+## CAHIER DES CHARGES
+
 ### 1. Architecture des Utilisateurs & Gestion des Rôles
 
 Le système repose sur une séparation stricte entre l'authentification technique et les profils métiers.
@@ -67,8 +69,7 @@ Dès qu'une candidature est marquée comme EMBAUCHE, le système exécute les ac
 
     Clôture : L'offre d'emploi passe automatiquement en statut FILLED.
 
-
-***
+## Etat de l'existant
 
 ### 1. Spécifications non implémentées (Absentes)
 
@@ -108,10 +109,7 @@ Système de permissions cumulées (Spec 7) :
 
 
 
-***
-
-
-### _Prompt Contexte Specifications Fonctionnelle_
+## _Prompt Contexte Specifications Fonctionnelle_
 
 
 ```txt
