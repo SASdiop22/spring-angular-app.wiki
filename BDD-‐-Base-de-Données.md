@@ -5,78 +5,92 @@
 erDiagram
     %% --- Noyau Utilisateurs ---
     USER {
-        Long id
+        Long id PK
         String username
         String password
+        String nom
+        String prenom
         String email
+        String telephone
         String userType
         LocalDateTime createdAt
     }
 
     ROLE {
-        Long id
+        Long id PK
         String name
     }
 
-    USER ||--o{ ROLE : "possède"
+    %% Relation Many-to-Many via user_roles_map
+    USER }o--o{ ROLE : "user_roles_map"
 
-    %% --- Spécialisation Utilisateurs ---
+    %% --- Spécialisation via @MapsId ---
     CANDIDAT {
-        Long id
+        Long user_id PK, FK
+        String telephone
         String ville
+        Boolean archived
         LocalDateTime consentDate
     }
 
     EMPLOYE {
-        Long id
-        String departement
+        Long user_id PK, FK
         String poste
+        String departement
         String telephoneInterne
-        Boolean isRhPrivilege
-        Boolean isAdminPrivilege
-        Boolean isDemandeurDePoste
+        Boolean demandeurDePoste
+        Boolean rhPrivilege
+        Boolean adminPrivilege
     }
 
-    USER ||--|| CANDIDAT : "est"
-    USER ||--|| EMPLOYE : "est"
+    USER ||--o| CANDIDAT : "profile (OneToOne)"
+    USER ||--o| EMPLOYE : "profile (OneToOne)"
     
-    %% --- Référent / Hiérarchie (Spec 5.2) ---
-    EMPLOYE ||--o{ CANDIDAT : "est référent de"
+    %% --- Hiérarchie & Parrainage ---
+    EMPLOYE ||--o{ EMPLOYE : "est le référent (manager) de"
+    EMPLOYE ||--o{ USER : "encadre (recrues liées)"
 
     %% --- Gestion des Offres ---
     JOB_OFFER {
-        Long id
+        Long id PK
         String title
         String description
         String status
         Double salaryRange
         Integer remoteDays
+        String location
+        LocalDateTime publishedAt
     }
 
-    EMPLOYE ||--o{ JOB_OFFER : "crée / possède"
+    EMPLOYE ||--o{ JOB_OFFER : "creator_id"
 
     %% --- Candidatures ---
     APPLICATION {
-        Long id
-        String status
+        Long id PK
+        String current_status
         String cvUrl
         String coverLetter
         String rejectionReason
+        LocalDateTime meetingDate
+        String meetingLocation
+        Integer matchingScore
+        String technicalFeedback
     }
 
-    CANDIDAT ||--o{ APPLICATION : "postule via"
-    JOB_OFFER ||--o{ APPLICATION : "reçoit"
+    CANDIDAT ||--o{ APPLICATION : "candidate_id"
+    JOB_OFFER ||--o{ APPLICATION : "job_id"
+    EMPLOYE ||--o{ APPLICATION : "interviewer_id"
 
-    %% --- Journal de recrutement (Spec 4.3) ---
+    %% --- Journal de recrutement ---
     APPLICATION_NOTE {
-        Long id
+        Long id PK
         String stepName
         String content
         LocalDateTime createdAt
     }
 
-    APPLICATION ||--o{ APPLICATION_NOTE : "contient"
-    USER ||--o{ APPLICATION_NOTE : "rédigée par (auteur)"
+    APPLICATION ||--o{ APPLICATION_NOTE : "application_id"
+    USER ||--o{ APPLICATION_NOTE : "author_id"
 
 ````
 
