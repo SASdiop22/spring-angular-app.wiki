@@ -33,12 +33,22 @@ Le système distingue les utilisateurs techniques (comptes) des profils métiers
 | **S6** | Journal de recrutement | `test_scenario_6.http` |
 
 
-## 🚀 Démarrage Rapide (API)
+## 🚀 Démarrage Rapide 
+
+Backend
 
     Aller dans le dossier : cd backend
 
-    Lancer l'application : mvn spring-boot:run
+    Lancer l'application : mvn clean install
 
     Initialisation : Les Seeders (User, Job, etc.) s'exécutent automatiquement pour peupler la base de test.
 
     Authentification : Utilisez l'endpoint /api/auth/login pour récupérer un token JWT.
+
+Frontend
+
+    Dans un autre terminal : cd frontend
+
+    Lancer l'interface : >> npm install  # First time only  
+                         >> npm start          
+                         >> npm start                  
