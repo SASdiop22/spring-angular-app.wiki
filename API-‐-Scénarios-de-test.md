@@ -1,6 +1,6 @@
 ### 1. Cycle de vie de l'Offre (Scénarios 1 & 8)
 
-    Validation du flux métier : Tu testes la création par un employé (Demandeur) qui arrive en statut PENDING, l'invisibilité pour le public à ce stade, puis l'enrichissement par le RH (salaire, télétravail) pour passer en OPEN.
+    Validation du flux métier : Teste la création par un employé (Demandeur) qui arrive en statut PENDING, l'invisibilité pour le public à ce stade, puis l'enrichissement par le RH (salaire, télétravail) pour passer en OPEN.
 
     Sécurité : Vérification que seul le RH peut publier (/publish).
 
