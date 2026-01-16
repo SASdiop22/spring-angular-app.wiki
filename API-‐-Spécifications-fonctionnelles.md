@@ -90,18 +90,12 @@ Le Matching automatique (Spec 3.A) :
 
     Le module d'IA est en cours d'intégration.
 
-Création automatique du profil EmployeEntity (Spec 6) :
-
-    Bug de sérialisation/déserialisation à la création de l'EmployeEntity. L'attribut ReferentId rencontre des problèmes de mapping. En revanche on retrouve ReferentId dans l'Employe nouvellement créé dans la base de données.
-
 Les Notifications E-mail (Spec 4.2, 4.4, 5.1) :
 
     Problème : Pour l'instant, le code se contente de System.out.println("E-MAIL AUTO...").
     Reste à faire : Intégrer un vrai service de mail (JavaMailSender) pour envoyer les convocations, les motifs de rejet et les propositions d'embauche.
 
 Planification et RDV (Spec 4.2) :
-
-    Problème : Le système impose bien la saisie de la date/lieu dans le DTO, mais il n'y a aucune vérification de cohérence (ex: vérifier que la date du RDV n'est pas dans le passé).
 
 Système de permissions cumulées (Spec 7) :
 
