@@ -4,7 +4,7 @@ Cette documentation décrit l'architecture et les composants de la partie fronte
 
 ## Structure du Projet
 
-L'application suit une structure modulaire standard Angular :
+L'application suit une structure modulaire standard Angular:
 
 ```
 src/app/
